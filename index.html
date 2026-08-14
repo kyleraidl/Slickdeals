@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101116">
+    <meta name="description" content="An interactive portfolio demo exploring conversational UX, real-time messaging, chat SDK integration patterns, and cloud portability.">
+    <title>Signal — Conversational Systems Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#overview" aria-label="Signal home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>signal<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="sidebar-label">PORTFOLIO / 01</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#overview"><span class="nav-icon icon-grid" aria-hidden="true"></span>Overview</a>
+          <a class="nav-link" href="#playground"><span class="nav-icon icon-chat" aria-hidden="true"></span>Chat playground<span class="nav-dot"></span></a>
+          <a class="nav-link" href="#realtime"><span class="nav-icon icon-pulse" aria-hidden="true"></span>Real-time systems</a>
+          <a class="nav-link" href="#integrations"><span class="nav-icon icon-plug" aria-hidden="true"></span>Integrations</a>
+          <a class="nav-link" href="#cloud"><span class="nav-icon icon-cloud" aria-hidden="true"></span>Cloud fluency</a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-profile">
+          <div class="avatar">SD</div>
+          <div class="profile-copy"><strong>Software engineer</strong><span>Full-stack · AWS</span></div>
+          <span class="profile-menu" aria-hidden="true">···</span>
+        </div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Portfolio</span><span class="crumb-slash">/</span><strong>Conversational systems</strong></div>
+          <div class="topbar-right">
+            <span class="demo-label"><span class="demo-pulse"></span>INDEPENDENT DEMO</span>
+            <a class="top-link" href="#about">About this project <span aria-hidden="true">↗</span></a>
+          </div>
+        </header>
+
+        <div class="content-wrap">
+          <section class="intro">
+            <div class="eyebrow"><span class="eyebrow-line"></span>FULL-STACK ENGINEERING · PROJECT 01</div>
+            <h1>Conversations,<br><span>built thoughtfully.</span></h1>
+            <p class="intro-copy">A hands-on exploration of the systems behind a great chat experience—from responsive interfaces to real-time delivery and cloud-ready architecture.</p>
+            <a class="text-link" href="#playground">Explore the interactive demo <span aria-hidden="true">↓</span></a>
+          </section>
+
+          <section class="metrics" aria-label="Project highlights">
+            <article class="metric-card">
+              <span class="metric-icon purple" aria-hidden="true">◉</span>
+              <div><div class="metric-label">EXPERIENCE</div><div class="metric-value">Customer-facing <span>apps</span></div><div class="metric-note">Full-stack product development</div></div>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon blue" aria-hidden="true">⌁</span>
+              <div><div class="metric-label">COMMUNICATION</div><div class="metric-value">Real-time <span>patterns</span></div><div class="metric-note">Lifecycle · delivery · sessions</div></div>
+            </article>
+            <article class="metric-card">
+              <span class="metric-icon green" aria-hidden="true">⌘</span>
+              <div><div class="metric-label">CLOUD</div><div class="metric-value">AWS <span>certified</span></div><div class="metric-note">Solutions Architect – Associate</div></div>
+            </article>
+          </section>
+
+          <section class="demo-section" id="playground">
+            <div class="section-heading">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span>01 / INTERACTIVE DEMO</div><h2>A little conversation goes a long way.</h2></div>
+              <span class="local-badge"><span aria-hidden="true">⌘</span> LOCAL SIMULATION</span>
+            </div>
+
+            <div class="demo-grid">
+              <article class="chat-card">
+                <header class="chat-header">
+                  <div class="assistant-identity"><div class="assistant-avatar"><span class="brand-mark small" aria-hidden="true"><span></span><span></span><span></span><span></span></span></div><div><strong>Scout</strong><span><i class="status-light" id="chat-status-light"></i><span id="chat-status">Connected · local demo</span></span></div></div>
+                  <button class="icon-button" id="reset-chat" type="button" aria-label="Reset conversation" title="Reset conversation">↻</button>
+                </header>
+                <div class="chat-context"><span>DEAL FINDER</span><span class="context-divider"></span><span>DEMO SESSION <span id="session-short">—</span></span></div>
+                <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Chat messages"></div>
+                <div class="quick-prompts" id="quick-prompts" aria-label="Suggested messages">
+                  <button type="button" data-prompt="I'm looking for a new laptop">Find a laptop</button>
+                  <button type="button" data-prompt="How do you keep me updated?">Real-time updates</button>
+                  <button type="button" data-prompt="What powers this demo?">About this demo</button>
+                </div>
+                <form class="composer" id="chat-form">
+                  <label class="sr-only" for="chat-input">Write a message</label>
+                  <input id="chat-input" name="message" maxlength="240" autocomplete="off" placeholder="Ask Scout something…" required>
+                  <span class="composer-hint">↵</span>
+                  <button class="send-button" type="submit" aria-label="Send message">↑</button>
+                </form>
+                <div class="chat-footnote"><span>✦</span> Scripted responses · no external AI or personal data</div>
+              </article>
+
+              <aside class="inspector-card">
+                <div class="inspector-header"><div><div class="eyebrow"><span class="eyebrow-line"></span>UNDER THE HOOD</div><h3>Message lifecycle</h3></div><button id="connection-toggle" class="connection-toggle" type="button"><span class="status-light" id="connection-light"></span><span id="connection-label">Connected</span><span class="toggle-caret">⌄</span></button></div>
+                <p class="inspector-copy">See how a message moves through a real-time conversation. Toggle the demo connection to explore recovery states.</p>
+                <div class="lifecycle" aria-label="Message lifecycle steps">
+                  <div class="lifecycle-step complete" id="step-client"><span class="step-marker">✓</span><div><strong>Client sends</strong><span>Message queued in session</span></div><time>READY</time></div>
+                  <div class="lifecycle-connector"></div>
+                  <div class="lifecycle-step complete" id="step-transport"><span class="step-marker">✓</span><div><strong>Transport delivers</strong><span id="transport-note">Local event simulation</span></div><time id="transport-state">OPEN</time></div>
+                  <div class="lifecycle-connector"></div>
+                  <div class="lifecycle-step" id="step-server"><span class="step-marker">3</span><div><strong>Service responds</strong><span>Scripted demo response</span></div><time id="server-state">IDLE</time></div>
+                  <div class="lifecycle-connector"></div>
+                  <div class="lifecycle-step" id="step-client-receives"><span class="step-marker">4</span><div><strong>Client receives</strong><span>Conversation updated</span></div><time id="receive-state">IDLE</time></div>
+                </div>
+                <div class="event-log">
+                  <div class="event-log-heading"><span>EVENT LOG</span><button type="button" id="clear-events">CLEAR</button></div>
+                  <div class="event-list" id="event-list" aria-live="polite"><div class="event-empty">Waiting for your first message…</div></div>
+                </div>
+                <div class="inspector-note"><span>ⓘ</span><span>This portfolio runs a local event simulation, not a live WebSocket server. The lifecycle shown mirrors common real-time design patterns.</span></div>
+              </aside>
+            </div>
+          </section>
+
+          <section class="feature-section" id="realtime">
+            <div class="feature-copy">
+              <div class="eyebrow"><span class="eyebrow-line"></span>02 / REAL-TIME THINKING</div>
+              <h2>Reliable conversations<br>are a systems problem.</h2>
+              <p>Beyond the chat window: lifecycle management, session continuity, and graceful recovery are what make real-time experiences feel dependable.</p>
+              <a class="text-link" href="#playground">Try disconnecting the demo <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="realtime-card">
+              <div class="realtime-card-header"><span>CONNECTION STATE</span><span class="live-indicator"><i></i> SIMULATED</span></div>
+              <div class="connection-visual">
+                <div class="connection-node"><div class="node-icon client-icon">▣</div><strong>Client</strong><span>Conversation UI</span></div>
+                <div class="connection-line"><span class="packet packet-one"></span><span class="packet packet-two"></span><span class="line-track"></span></div>
+                <div class="connection-node"><div class="node-icon server-icon">⌘</div><strong>Service</strong><span>Message handler</span></div>
+              </div>
+              <div class="realtime-topics"><span><i>01</i> Connection lifecycle</span><span><i>02</i> Reconnection strategy</span><span><i>03</i> Session management</span></div>
+            </div>
+          </section>
+
+          <section class="integration-section" id="integrations">
+            <div class="section-heading">
+              <div><div class="eyebrow"><span class="eyebrow-line"></span>03 / INTEGRATION MINDSET</div><h2>SDKs are the starting point.</h2></div>
+              <span class="concept-badge">CONCEPTUAL EXAMPLES</span>
+            </div>
+            <p class="section-description">No third-party chat SDK is connected in this demo. These example integration layers show how I approach unfamiliar tools: learn the SDK, adapt the experience, and connect it to reliable services.</p>
+            <div class="integration-grid">
+              <article class="integration-card"><div class="integration-icon web-icon">⌘</div><div class="integration-main"><div class="integration-title">Web chat</div><p>JavaScript / TypeScript · UI components · API integration</p></div><span class="integration-status">TRANSFERABLE</span></article>
+              <article class="integration-card"><div class="integration-icon ios-icon">◈</div><div class="integration-main"><div class="integration-title">iOS chat</div><p>SDK evaluation · native UI customization · service integration</p></div><span class="integration-status">LEARNING PATH</span></article>
+              <article class="integration-card"><div class="integration-icon android-icon">◇</div><div class="integration-main"><div class="integration-title">Android chat</div><p>SDK evaluation · native UI customization · service integration</p></div><span class="integration-status">LEARNING PATH</span></article>
+            </div>
+          </section>
+
+          <section class="cloud-section" id="cloud">
+            <div class="cloud-copy"><div class="eyebrow"><span class="eyebrow-line"></span>04 / CLOUD FLUENCY</div><h2>Built on AWS.<br>Ready to learn GCP.</h2><p>AWS is my hands-on cloud experience, backed by an AWS Certified Solutions Architect – Associate certification. The same architecture concepts transfer; the service names and operational details are what I’m ready to learn.</p><div class="aws-cert"><span class="cert-icon">✓</span><span><strong>AWS Certified</strong><small>Solutions Architect – Associate</small></span><span class="cert-arrow">↗</span></div></div>
+            <div class="cloud-map" aria-label="Cloud concept mapping">
+              <div class="cloud-map-head"><span>ARCHITECTURE CONCEPT</span><span class="aws-heading">AWS</span><span class="gcp-heading">GCP</span></div>
+              <div class="cloud-row"><span>Compute</span><span>EC2 / Lambda</span><span>Compute Engine / Cloud Run</span></div>
+              <div class="cloud-row"><span>Object storage</span><span>S3</span><span>Cloud Storage</span></div>
+              <div class="cloud-row"><span>Managed database</span><span>RDS / DynamoDB</span><span>Cloud SQL / Firestore</span></div>
+              <div class="cloud-row"><span>Networking</span><span>VPC</span><span>VPC network</span></div>
+              <div class="cloud-footnote"><span>↗</span> Concept mapping only · not a claim of production GCP experience</div>
+            </div>
+          </section>
+
+          <section class="about-section" id="about">
+            <div class="about-mark"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span></div>
+            <div><div class="eyebrow"><span class="eyebrow-line"></span>A NOTE FOR RECRUITERS</div><h2>Honest experience. Useful proof of work.</h2><p>My professional background is in scalable, customer-facing full-stack applications at Slickdeals—not owning a production chatbot, integrating a specific chat SDK, or deploying to GCP. This independent demo illustrates how I think about those adjacent problems and the experience I bring in JavaScript, TypeScript, backend services, API integration, production reliability, and AWS.</p></div>
+            <a class="back-top" href="#overview" aria-label="Back to top">↑</a>
+          </section>
+          <footer class="footer"><span>SIGNAL<span class="brand-period">.</span> &nbsp; INDEPENDENT PORTFOLIO DEMO</span><span>Built to explore. Designed to be honest.</span></footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
